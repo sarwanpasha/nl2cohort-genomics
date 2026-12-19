@@ -1,0 +1,70 @@
+{
+  "patients": 3365,
+  "assays": 3365,
+  "somatic_mutations": 6925,
+  "treatments": 4287,
+  "by_diagnosis": {
+    "Breast Cancer": 469,
+    "Lung Cancer": 430,
+    "Glioblastoma": 427,
+    "Melanoma": 420,
+    "Colorectal Cancer": 397,
+    "Renal Cell Carcinoma": 353,
+    "Pancreatic Cancer": 281,
+    "Prostate Cancer": 224,
+    "Acute Myeloid Leukemia": 216,
+    "Ovarian Cancer": 148
+  },
+  "by_dna_modality": {
+    "WES": 1884,
+    "Targeted Panel": 878,
+    "WGS": 479,
+    "ctDNA Panel": 124
+  },
+  "by_rna_modality": {
+    "Bulk RNA-seq": 2129,
+    "None": 960,
+    "Targeted RNA Panel": 276
+  },
+  "by_biopsy_modality": {
+    "Solid Tissue": 3025,
+    "Bone Marrow": 216,
+    "Liquid Biopsy": 124
+  },
+  "by_stage": {
+    "Unknown": 1010,
+    "Stage IV": 792,
+    "Stage II": 721,
+    "Stage III": 474,
+    "Stage I": 368
+  },
+  "by_drug_class": {
+    "Chemotherapy": 2093,
+    "Targeted Therapy": 939,
+    "Immunotherapy": 796,
+    "Hormone Therapy": 459
+  },
+  "by_line": {
+    "1st Line": 3365,
+    "2nd Line": 846,
+    "3rd+ Line": 76
+  },
+  "top_genes": {
+    "TP53": 1018,
+    "KRAS": 395,
+    "APC": 352,
+    "PIK3CA": 336,
+    "BRAF": 244,
+    "NF1": 209,
+    "PTEN": 183,
+    "DNMT3A": 176,
+    "ATM": 170,
+    "ARID1A": 166,
+    "EGFR": 166,
+    "PBRM1": 158,
+    "ROS1": 151,
+    "ALK": 132,
+    "BRCA2": 132
+  },
+  "elapsed_sec": 17.74
+}

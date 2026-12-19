@@ -1,0 +1,2065 @@
+{
+  "tempus_published_reference": {
+    "Overall": {
+      "precision": 0.775,
+      "recall": 0.82,
+      "f1": 0.797,
+      "accuracy": 0.663
+    },
+    "primary_diagnosis": {
+      "precision": 0.886,
+      "recall": 0.986,
+      "f1": 0.933,
+      "accuracy": 0.875
+    },
+    "somatic_variant_genes": {
+      "precision": 0.774,
+      "recall": 0.96,
+      "f1": 0.857,
+      "accuracy": 0.75
+    },
+    "dna_modality": {
+      "precision": 0.458,
+      "recall": 0.88,
+      "f1": 0.603,
+      "accuracy": 0.431
+    },
+    "biopsy_modality": {
+      "precision": 0.625,
+      "recall": 0.909,
+      "f1": 0.741,
+      "accuracy": 0.588
+    },
+    "rna_modality": {
+      "precision": 0.826,
+      "recall": 0.864,
+      "f1": 0.844,
+      "accuracy": 0.731
+    },
+    "line_of_therapy": {
+      "precision": 1.0,
+      "recall": 0.714,
+      "f1": 0.833,
+      "accuracy": 0.714
+    },
+    "drug_class": {
+      "precision": 1.0,
+      "recall": 0.75,
+      "f1": 0.857,
+      "accuracy": 0.75
+    },
+    "tumor_stage": {
+      "precision": 0.667,
+      "recall": 0.857,
+      "f1": 0.75,
+      "accuracy": 0.6
+    }
+  },
+  "runs": [
+    {
+      "model": "Tempus-Style Baseline",
+      "test_queries": 100,
+      "in_scope_queries": 90,
+      "overall": {
+        "precision": 0.9316,
+        "recall": 0.8333,
+        "f1": 0.8797,
+        "accuracy": 0.7853
+      },
+      "per_filter": {
+        "primary_diagnosis": {
+          "precision": 1.0,
+          "recall": 0.9176,
+          "f1": 0.9571,
+          "accuracy": 0.9176
+        },
+        "somatic_variant_genes": {
+          "precision": 0.9286,
+          "recall": 0.8904,
+          "f1": 0.9091,
+          "accuracy": 0.8333
+        },
+        "dna_modality": {
+          "precision": 0.75,
+          "recall": 1.0,
+          "f1": 0.8571,
+          "accuracy": 0.75
+        },
+        "biopsy_modality": {
+          "precision": 0.8667,
+          "recall": 1.0,
+          "f1": 0.9286,
+          "accuracy": 0.8667
+        },
+        "rna_modality": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "accuracy": 1.0
+        },
+        "line_of_therapy": {
+          "precision": 1.0,
+          "recall": 0.5217,
+          "f1": 0.6857,
+          "accuracy": 0.5217
+        },
+        "drug_class": {
+          "precision": 0.8929,
+          "recall": 0.5435,
+          "f1": 0.6757,
+          "accuracy": 0.5102
+        },
+        "tumor_stage": {
+          "precision": 0.9565,
+          "recall": 0.9167,
+          "f1": 0.9362,
+          "accuracy": 0.88
+        }
+      },
+      "exact_filter_match_rate": 0.56,
+      "exact_ast_match_rate": 0.47,
+      "exec_exact_patient_set_acc": 0.4556,
+      "exec_mean_jaccard": 0.5943,
+      "sql_errors": 0,
+      "oos_detection": {
+        "precision": 1.0,
+        "recall": 0.8,
+        "f1": 0.8889,
+        "accuracy": 0.8
+      },
+      "by_query_category": {
+        "standard": {
+          "n": 15,
+          "exact_filter_acc": 1.0,
+          "exec_exact_acc": 0.8,
+          "mean_jaccard": 0.8
+        },
+        "modality_hard": {
+          "n": 18,
+          "exact_filter_acc": 0.6111,
+          "exec_exact_acc": 0.8333,
+          "mean_jaccard": 0.9272
+        },
+        "gene_alias_trap": {
+          "n": 15,
+          "exact_filter_acc": 0.4667,
+          "exec_exact_acc": 0.4667,
+          "mean_jaccard": 0.5976
+        },
+        "treatment_stage": {
+          "n": 12,
+          "exact_filter_acc": 0.0,
+          "exec_exact_acc": 0.25,
+          "mean_jaccard": 0.5737
+        },
+        "boolean_logic": {
+          "n": 10,
+          "exact_filter_acc": 0.9,
+          "exec_exact_acc": 0.0,
+          "mean_jaccard": 0.1437
+        },
+        "out_of_scope": {
+          "n": 10,
+          "exact_filter_acc": 0.8,
+          "exec_exact_acc": 0.8,
+          "mean_jaccard": null
+        },
+        "adversarial": {
+          "n": 20,
+          "exact_filter_acc": 0.3,
+          "exec_exact_acc": 0.2,
+          "mean_jaccard": 0.3758
+        }
+      },
+      "avg_latency_ms": 6.436,
+      "error_count": 59,
+      "sample_errors": [
+        {
+          "id": "TE05",
+          "category": "standard",
+          "query": "Pancreatic cancer patients harboring TP53 and KRAS mutations.",
+          "gold_filters": {
+            "primary_diagnosis": [
+              "Pancreatic Cancer"
+            ],
+            "somatic_variant_genes": [
+              "KRAS",
+              "TP53"
+            ]
+          },
+          "pred_filters": {
+            "primary_diagnosis": [
+              "Pancreatic Cancer"
+            ],
+            "somatic_variant_genes": [
+              "KRAS",
+              "TP53"
+            ]
+          },
+          "gold_n": 97,
+          "pred_n": 0,
+          "jaccard": 0.0
+        },
+        {
+          "id": "TE06",
+          "category": "standard",
+          "query": "Glioblastoma patients with PTEN and EGFR mutations.",
+          "gold_filters": {
+            "primary_diagnosis": [
+              "Glioblastoma"
+            ],
+            "somatic_variant_genes": [
+              "EGFR",
+              "PTEN"
+            ]
+          },
+          "pred_filters": {
+            "primary_diagnosis": [
+              "Glioblastoma"
+            ],
+            "somatic_variant_genes": [
+              "EGFR",
+              "PTEN"
+            ]
+          },
+          "gold_n": 16,
+          "pred_n": 0,
+          "jaccard": 0.0
+        },
+        {
+          "id": "TE08",
+          "category": "standard",
+          "query": "Acute myeloid leukemia patients with DNMT3A and NPM1 mutations.",
+          "gold_filters": {
+            "primary_diagnosis": [
+              "Acute Myeloid Leukemia"
+            ],
+            "somatic_variant_genes": [
+              "DNMT3A",
+              "NPM1"
+            ]
+          },
+          "pred_filters": {
+            "primary_diagnosis": [
+              "Acute Myeloid Leukemia"
+            ],
+            "somatic_variant_genes": [
+              "DNMT3A",
+              "NPM1"
+            ]
+          },
+          "gold_n": 28,
+          "pred_n": 0,
+          "jaccard": 0.0
+        },
+        {
+          "id": "TE16",
+          "category": "modality_hard",
+          "query": "NSCLC patients with EGFR mutation (no specific sequencing assay required).",
+          "gold_filters": {
+            "primary_diagnosis": [
+              "Lung Cancer"
+            ],
+            "somatic_variant_genes": [
+              "EGFR"
+            ]
+          },
+          "pred_filters": {
+            "primary_diagnosis": [
+              "Lung Cancer"
+            ],
+            "somatic_variant_genes": [
+              "EGFR"
+            ],
+            "dna_modality": [
+              "Targeted Panel"
+            ]
+          },
+          "gold_n": 68,
+          "pred_n": 28,
+          "jaccard": 0.4118
+        },
+        {
+          "id": "TE20",
+          "category": "modality_hard",
+          "query": "Patients who underwent blood-based liquid biopsy for lung cancer.",
+          "gold_filters": {
+            "primary_diagnosis": [
+              "Lung Cancer"
+            ],
+            "biopsy_modality": [
+              "Liquid Biopsy"
+            ]
+          },
+          "pred_filters": {
+            "primary_diagnosis": [
+              "Lung Cancer"
+            ],
+            "dna_modality": [
+              "ctDNA Panel"
+            ],
+            "biopsy_modality": [
+              "Liquid Biopsy"
+            ]
+          },
+          "gold_n": 41,
+          "pred_n": 41,
+          "jaccard": 1.0
+        },
+        {
+          "id": "TE22",
+          "category": "modality_hard",
+          "query": "Lung adenocarcinoma patients with targeted RNA fusion panel.",
+          "gold_filters": {
+            "primary_diagnosis": [
+              "Lung Cancer"
+            ],
+            "rna_modality": [
+              "Targeted RNA Panel"
+            ]
+          },
+          "pred_filters": {
+            "primary_diagnosis": [
+              "Lung Cancer"
+            ],
+            "dna_modality": [
+              "Targeted Panel"
+            ],
+            "rna_modality": [
+              "Targeted RNA Panel"
+            ]
+          },
+          "gold_n": 39,
+          "pred_n": 39,
+          "jaccard": 1.0
+        },
+        {
+          "id": "TE25",
+          "category": "modality_hard",
+          "query": "Patients with TP53 somatic variants detected in breast cancer.",
+          "gold_filters": {
+            "primary_diagnosis": [
+              "Breast Cancer"
+            ],
+            "somatic_variant_genes": [
+              "TP53"
+            ]
+          },
+          "pred_filters": {
+            "primary_diagnosis": [
+              "Breast Cancer"
+            ],
+            "somatic_variant_genes": [
+              "TP53"
+            ],
+            "dna_modality": [
+              "Targeted Panel"
+            ]
+          },
+          "gold_n": 152,
+          "pred_n": 53,
+          "jaccard": 0.3487
+        },
+        {
+          "id": "TE28",
+          "category": "modality_hard",
+          "query": "Patients with circulating tumor DNA panel testing and TP53 mutation.",
+          "gold_filters": {
+            "somatic_variant_genes": [
+              "TP53"
+            ],
+            "dna_modality": [
+              "ctDNA Panel"
+            ]
+          },
+          "pred_filters": {
+            "somatic_variant_genes": [
+              "TP53"
+            ],
+            "dna_modality": [
+              "ctDNA Panel"
+            ],
+            "biopsy_modality": [
+              "Liquid Biopsy"
+            ]
+          },
+          "gold_n": 68,
+          "pred_n": 68,
+          "jaccard": 1.0
+        },
+        {
+          "id": "TE32",
+          "category": "modality_hard",
+          "query": "Patients with PIK3CA mutation in solid tumors.",
+          "gold_filters": {
+            "somatic_variant_genes": [
+              "PIK3CA"
+            ]
+          },
+          "pred_filters": {
+            "somatic_variant_genes": [
+              "PIK3CA"
+            ],
+            "biopsy_modality": [
+              "Solid Tissue"
+            ]
+          },
+          "gold_n": 336,
+          "pred_n": 312,
+          "jaccard": 0.9286
+        },
+        {
+          "id": "TE33",
+          "category": "modality_hard",
+          "query": "Patients with liquid biopsy and EGFR mutation.",
+          "gold_filters": {
+            "somatic_variant_genes": [
+              "EGFR"
+            ],
+            "biopsy_modality": [
+              "Liquid Biopsy"
+            ]
+          },
+          "pred_filters": {
+            "somatic_variant_genes": [
+              "EGFR"
+            ],
+            "dna_modality": [
+              "ctDNA Panel"
+            ],
+            "biopsy_modality": [
+              "Liquid Biopsy"
+            ]
+          },
+          "gold_n": 22,
+          "pred_n": 22,
+          "jaccard": 1.0
+        },
+        {
+          "id": "TE34",
+          "category": "gene_alias_trap",
+          "query": "Breast cancer patients with HER2 somatic mutation.",
+          "gold_filters": {
+            "primary_diagnosis": [
+              "Breast Cancer"
+            ],
+            "somatic_variant_genes": [
+              "ERBB2"
+            ]
+          },
+          "pred_filters": {
+            "primary_diagnosis": [
+              "Breast Cancer"
+            ]
+          },
+          "gold_n": 16,
+          "pred_n": 469,
+          "jaccard": 0.0341
+        },
+        {
+          "id": "TE35",
+          "category": "gene_alias_trap",
+          "query": "Lung adenocarcinoma patients with p53 and K-Ras mutations.",
+          "gold_filters": {
+            "primary_diagnosis": [
+              "Lung Cancer"
+            ],
+            "somatic_variant_genes": [
+              "KRAS",
+              "TP53"
+            ]
+          },
+          "pred_filters": {
+            "primary_diagnosis": [
+              "Lung Cancer"
+            ]
+          },
+          "gold_n": 41,
+          "pred_n": 430,
+          "jaccard": 0.0953
+        },
+        {
+          "id": "TE37",
+          "category": "gene_alias_trap",
+          "query": "Melanoma patients with p16 somatic alteration.",
+          "gold_filters": {
+            "primary_diagnosis": [
+              "Melanoma"
+            ],
+            "somatic_variant_genes": [
+              "CDKN2A"
+            ]
+          },
+          "pred_filters": {
+            "primary_diagnosis": [
+              "Melanoma"
+            ]
+          },
+          "gold_n": 52,
+          "pred_n": 420,
+          "jaccard": 0.1238
+        },
+        {
+          "id": "TE38",
+          "category": "gene_alias_trap",
+          "query": "AML patients with MLL mutation and bone marrow biopsy.",
+          "gold_filters": {
+            "primary_diagnosis": [
+              "Acute Myeloid Leukemia"
+            ],
+            "somatic_variant_genes": [
+              "KMT2A"
+            ],
+            "biopsy_modality": [
+              "Bone Marrow"
+            ]
+          },
+          "pred_filters": {
+            "primary_diagnosis": [
+              "Acute Myeloid Leukemia"
+            ],
+            "biopsy_modality": [
+              "Bone Marrow"
+            ]
+          },
+          "gold_n": 2,
+          "pred_n": 216,
+          "jaccard": 0.0093
+        },
+        {
+          "id": "TE39",
+          "category": "gene_alias_trap",
+          "query": "Melanoma patients treated with a BRAF inhibitor in first line.",
+          "gold_filters": {
+            "primary_diagnosis": [
+              "Melanoma"
+            ],
+            "line_of_therapy": [
+              "1st Line"
+            ],
+            "drug_class": [
+              "Targeted Therapy"
+            ]
+          },
+          "pred_filters": {
+            "primary_diagnosis": [
+              "Melanoma"
+            ],
+            "somatic_variant_genes": [
+              "BRAF"
+            ],
+            "line_of_therapy": [
+              "1st Line"
+            ]
+          },
+          "gold_n": 95,
+          "pred_n": 155,
+          "jaccard": 0.6129
+        }
+      ]
+    },
+    {
+      "model": "Ablation 1: + Ontology Grounding",
+      "test_queries": 100,
+      "in_scope_queries": 90,
+      "overall": {
+        "precision": 0.963,
+        "recall": 0.9728,
+        "f1": 0.9679,
+        "accuracy": 0.9377
+      },
+      "per_filter": {
+        "primary_diagnosis": {
+          "precision": 1.0,
+          "recall": 0.9647,
+          "f1": 0.982,
+          "accuracy": 0.9647
+        },
+        "somatic_variant_genes": {
+          "precision": 0.8889,
+          "recall": 0.9863,
+          "f1": 0.9351,
+          "accuracy": 0.878
+        },
+        "dna_modality": {
+          "precision": 1.0,
+          "recall": 0.9524,
+          "f1": 0.9756,
+          "accuracy": 0.9524
+        },
+        "biopsy_modality": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "accuracy": 1.0
+        },
+        "rna_modality": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "accuracy": 1.0
+        },
+        "line_of_therapy": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "accuracy": 1.0
+        },
+        "drug_class": {
+          "precision": 0.9565,
+          "recall": 0.9565,
+          "f1": 0.9565,
+          "accuracy": 0.9167
+        },
+        "tumor_stage": {
+          "precision": 1.0,
+          "recall": 0.9583,
+          "f1": 0.9787,
+          "accuracy": 0.9583
+        }
+      },
+      "exact_filter_match_rate": 0.84,
+      "exact_ast_match_rate": 0.84,
+      "exec_exact_patient_set_acc": 0.6111,
+      "exec_mean_jaccard": 0.687,
+      "sql_errors": 0,
+      "oos_detection": {
+        "precision": 1.0,
+        "recall": 0.8,
+        "f1": 0.8889,
+        "accuracy": 0.8
+      },
+      "by_query_category": {
+        "standard": {
+          "n": 15,
+          "exact_filter_acc": 1.0,
+          "exec_exact_acc": 0.8,
+          "mean_jaccard": 0.8
+        },
+        "modality_hard": {
+          "n": 18,
+          "exact_filter_acc": 1.0,
+          "exec_exact_acc": 1.0,
+          "mean_jaccard": 1.0
+        },
+        "gene_alias_trap": {
+          "n": 15,
+          "exact_filter_acc": 0.6,
+          "exec_exact_acc": 0.5333,
+          "mean_jaccard": 0.589
+        },
+        "treatment_stage": {
+          "n": 12,
+          "exact_filter_acc": 0.9167,
+          "exec_exact_acc": 0.75,
+          "mean_jaccard": 0.8504
+        },
+        "boolean_logic": {
+          "n": 10,
+          "exact_filter_acc": 1.0,
+          "exec_exact_acc": 0.0,
+          "mean_jaccard": 0.1512
+        },
+        "out_of_scope": {
+          "n": 10,
+          "exact_filter_acc": 0.8,
+          "exec_exact_acc": 0.8,
+          "mean_jaccard": null
+        },
+        "adversarial": {
+          "n": 20,
+          "exact_filter_acc": 0.65,
+          "exec_exact_acc": 0.4,
+          "mean_jaccard": 0.5637
+        }
+      },
+      "avg_latency_ms": 7.726,
+      "error_count": 38,
+      "sample_errors": [
+        {
+          "id": "TE05",
+          "category": "standard",
+          "query": "Pancreatic cancer patients harboring TP53 and KRAS mutations.",
+          "gold_filters": {
+            "primary_diagnosis": [
+              "Pancreatic Cancer"
+            ],
+            "somatic_variant_genes": [
+              "KRAS",
+              "TP53"
+            ]
+          },
+          "pred_filters": {
+            "primary_diagnosis": [
+              "Pancreatic Cancer"
+            ],
+            "somatic_variant_genes": [
+              "KRAS",
+              "TP53"
+            ]
+          },
+          "gold_n": 97,
+          "pred_n": 0,
+          "jaccard": 0.0
+        },
+        {
+          "id": "TE06",
+          "category": "standard",
+          "query": "Glioblastoma patients with PTEN and EGFR mutations.",
+          "gold_filters": {
+            "primary_diagnosis": [
+              "Glioblastoma"
+            ],
+            "somatic_variant_genes": [
+              "EGFR",
+              "PTEN"
+            ]
+          },
+          "pred_filters": {
+            "primary_diagnosis": [
+              "Glioblastoma"
+            ],
+            "somatic_variant_genes": [
+              "EGFR",
+              "PTEN"
+            ]
+          },
+          "gold_n": 16,
+          "pred_n": 0,
+          "jaccard": 0.0
+        },
+        {
+          "id": "TE08",
+          "category": "standard",
+          "query": "Acute myeloid leukemia patients with DNMT3A and NPM1 mutations.",
+          "gold_filters": {
+            "primary_diagnosis": [
+              "Acute Myeloid Leukemia"
+            ],
+            "somatic_variant_genes": [
+              "DNMT3A",
+              "NPM1"
+            ]
+          },
+          "pred_filters": {
+            "primary_diagnosis": [
+              "Acute Myeloid Leukemia"
+            ],
+            "somatic_variant_genes": [
+              "DNMT3A",
+              "NPM1"
+            ]
+          },
+          "gold_n": 28,
+          "pred_n": 0,
+          "jaccard": 0.0
+        },
+        {
+          "id": "TE35",
+          "category": "gene_alias_trap",
+          "query": "Lung adenocarcinoma patients with p53 and K-Ras mutations.",
+          "gold_filters": {
+            "primary_diagnosis": [
+              "Lung Cancer"
+            ],
+            "somatic_variant_genes": [
+              "KRAS",
+              "TP53"
+            ]
+          },
+          "pred_filters": {
+            "primary_diagnosis": [
+              "Lung Cancer"
+            ],
+            "somatic_variant_genes": [
+              "KRAS",
+              "TP53"
+            ]
+          },
+          "gold_n": 41,
+          "pred_n": 0,
+          "jaccard": 0.0
+        },
+        {
+          "id": "TE39",
+          "category": "gene_alias_trap",
+          "query": "Melanoma patients treated with a BRAF inhibitor in first line.",
+          "gold_filters": {
+            "primary_diagnosis": [
+              "Melanoma"
+            ],
+            "line_of_therapy": [
+              "1st Line"
+            ],
+            "drug_class": [
+              "Targeted Therapy"
+            ]
+          },
+          "pred_filters": {
+            "primary_diagnosis": [
+              "Melanoma"
+            ],
+            "somatic_variant_genes": [
+              "BRAF"
+            ],
+            "line_of_therapy": [
+              "1st Line"
+            ],
+            "drug_class": [
+              "Targeted Therapy"
+            ]
+          },
+          "gold_n": 95,
+          "pred_n": 95,
+          "jaccard": 1.0
+        },
+        {
+          "id": "TE40",
+          "category": "gene_alias_trap",
+          "query": "Breast cancer patients who received HER2-targeted therapy.",
+          "gold_filters": {
+            "primary_diagnosis": [
+              "Breast Cancer"
+            ],
+            "drug_class": [
+              "Targeted Therapy"
+            ]
+          },
+          "pred_filters": {
+            "primary_diagnosis": [
+              "Breast Cancer"
+            ],
+            "somatic_variant_genes": [
+              "ERBB2"
+            ],
+            "drug_class": [
+              "Targeted Therapy"
+            ]
+          },
+          "gold_n": 99,
+          "pred_n": 16,
+          "jaccard": 0.1616
+        },
+        {
+          "id": "TE42",
+          "category": "gene_alias_trap",
+          "query": "NSCLC patients who received an EGFR TKI as frontline therapy.",
+          "gold_filters": {
+            "primary_diagnosis": [
+              "Lung Cancer"
+            ],
+            "line_of_therapy": [
+              "1st Line"
+            ],
+            "drug_class": [
+              "Targeted Therapy"
+            ]
+          },
+          "pred_filters": {
+            "primary_diagnosis": [
+              "Lung Cancer"
+            ],
+            "somatic_variant_genes": [
+              "EGFR"
+            ],
+            "line_of_therapy": [
+              "1st Line"
+            ],
+            "drug_class": [
+              "Targeted Therapy"
+            ]
+          },
+          "gold_n": 101,
+          "pred_n": 68,
+          "jaccard": 0.6733
+        },
+        {
+          "id": "TE43",
+          "category": "gene_alias_trap",
+          "query": "Colorectal cancer patients with Stage IV disease treated with anti-EGFR targeted therapy.",
+          "gold_filters": {
+            "primary_diagnosis": [
+              "Colorectal Cancer"
+            ],
+            "drug_class": [
+              "Targeted Therapy"
+            ],
+            "tumor_stage": [
+              "Stage IV"
+            ]
+          },
+          "pred_filters": {
+            "primary_diagnosis": [
+              "Colorectal Cancer"
+            ],
+            "somatic_variant_genes": [
+              "EGFR"
+            ],
+            "drug_class": [
+              "Targeted Therapy"
+            ],
+            "tumor_stage": [
+              "Stage IV"
+            ]
+          },
+          "gold_n": 30,
+          "pred_n": 0,
+          "jaccard": 0.0
+        },
+        {
+          "id": "TE44",
+          "category": "gene_alias_trap",
+          "query": "Breast cancer patients with PIK3CA mutation who received HER2-targeted therapy.",
+          "gold_filters": {
+            "primary_diagnosis": [
+              "Breast Cancer"
+            ],
+            "somatic_variant_genes": [
+              "PIK3CA"
+            ],
+            "drug_class": [
+              "Targeted Therapy"
+            ]
+          },
+          "pred_filters": {
+            "primary_diagnosis": [
+              "Breast Cancer"
+            ],
+            "somatic_variant_genes": [
+              "ERBB2",
+              "PIK3CA"
+            ],
+            "drug_class": [
+              "Targeted Therapy"
+            ]
+          },
+          "gold_n": 80,
+          "pred_n": 0,
+          "jaccard": 0.0
+        },
+        {
+          "id": "TE47",
+          "category": "gene_alias_trap",
+          "query": "Stage IV lung cancer patients with high PD-L1 expression treated with immunotherapy.",
+          "gold_filters": {
+            "primary_diagnosis": [
+              "Lung Cancer"
+            ],
+            "drug_class": [
+              "Immunotherapy"
+            ],
+            "tumor_stage": [
+              "Stage IV"
+            ]
+          },
+          "pred_filters": {
+            "primary_diagnosis": [
+              "Lung Cancer"
+            ],
+            "somatic_variant_genes": [
+              "CD274"
+            ],
+            "drug_class": [
+              "Immunotherapy"
+            ],
+            "tumor_stage": [
+              "Stage IV"
+            ]
+          },
+          "gold_n": 66,
+          "pred_n": 0,
+          "jaccard": 0.0
+        },
+        {
+          "id": "TE48",
+          "category": "gene_alias_trap",
+          "query": "CRC patients with p53 mutation and APC mutation.",
+          "gold_filters": {
+            "primary_diagnosis": [
+              "Colorectal Cancer"
+            ],
+            "somatic_variant_genes": [
+              "APC",
+              "TP53"
+            ]
+          },
+          "pred_filters": {
+            "primary_diagnosis": [
+              "Colorectal Cancer"
+            ],
+            "somatic_variant_genes": [
+              "APC",
+              "TP53"
+            ]
+          },
+          "gold_n": 146,
+          "pred_n": 0,
+          "jaccard": 0.0
+        },
+        {
+          "id": "TE49",
+          "category": "treatment_stage",
+          "query": "Metastatic NSCLC patients treated with osimertinib in 1L.",
+          "gold_filters": {
+            "primary_diagnosis": [
+              "Lung Cancer"
+            ],
+            "line_of_therapy": [
+              "1st Line"
+            ],
+            "drug_class": [
+              "Targeted Therapy"
+            ],
+            "tumor_stage": [
+              "Stage IV"
+            ]
+          },
+          "pred_filters": {
+            "primary_diagnosis": [
+              "Lung Cancer"
+            ],
+            "line_of_therapy": [
+              "1st Line"
+            ],
+            "drug_class": [
+              "Targeted Therapy"
+            ],
+            "tumor_stage": [
+              "Stage IV"
+            ]
+          },
+          "gold_n": 44,
+          "pred_n": 41,
+          "jaccard": 0.9318
+        },
+        {
+          "id": "TE58",
+          "category": "treatment_stage",
+          "query": "Grade 3 breast cancer patients receiving 2nd line chemotherapy.",
+          "gold_filters": {
+            "primary_diagnosis": [
+              "Breast Cancer"
+            ],
+            "line_of_therapy": [
+              "2nd Line"
+            ],
+            "drug_class": [
+              "Chemotherapy"
+            ]
+          },
+          "pred_filters": {
+            "primary_diagnosis": [
+              "Breast Cancer"
+            ],
+            "line_of_therapy": [
+              "2nd Line"
+            ],
+            "drug_class": [
+              "Chemotherapy"
+            ]
+          },
+          "gold_n": 33,
+          "pred_n": 9,
+          "jaccard": 0.2727
+        },
+        {
+          "id": "TE60",
+          "category": "treatment_stage",
+          "query": "Stage IV lung cancer patients on checkpoint inhibitor in 2L after chemotherapy.",
+          "gold_filters": {
+            "primary_diagnosis": [
+              "Lung Cancer"
+            ],
+            "line_of_therapy": [
+              "2nd Line"
+            ],
+            "drug_class": [
+              "Immunotherapy"
+            ],
+            "tumor_stage": [
+              "Stage IV"
+            ]
+          },
+          "pred_filters": {
+            "primary_diagnosis": [
+              "Lung Cancer"
+            ],
+            "line_of_therapy": [
+              "2nd Line"
+            ],
+            "drug_class": [
+              "Chemotherapy",
+              "Immunotherapy"
+            ],
+            "tumor_stage": [
+              "Stage IV"
+            ]
+          },
+          "gold_n": 19,
+          "pred_n": 0,
+          "jaccard": 0.0
+        },
+        {
+          "id": "TE61",
+          "category": "boolean_logic",
+          "query": "Colorectal cancer patients with APC mutation who are KRAS wild-type and NRAS wild-type.",
+          "gold_filters": {
+            "primary_diagnosis": [
+              "Colorectal Cancer"
+            ],
+            "somatic_variant_genes": [
+              "APC",
+              "NOT:KRAS",
+              "NOT:NRAS"
+            ]
+          },
+          "pred_filters": {
+            "primary_diagnosis": [
+              "Colorectal Cancer"
+            ],
+            "somatic_variant_genes": [
+              "APC",
+              "NOT:KRAS",
+              "NOT:NRAS"
+            ]
+          },
+          "gold_n": 106,
+          "pred_n": 225,
+          "jaccard": 0.4711
+        }
+      ]
+    },
+    {
+      "model": "Ablation 2: + Span Arbitration & OOS Gate",
+      "test_queries": 100,
+      "in_scope_queries": 90,
+      "overall": {
+        "precision": 0.9931,
+        "recall": 0.9728,
+        "f1": 0.9828,
+        "accuracy": 0.9662
+      },
+      "per_filter": {
+        "primary_diagnosis": {
+          "precision": 1.0,
+          "recall": 0.9647,
+          "f1": 0.982,
+          "accuracy": 0.9647
+        },
+        "somatic_variant_genes": {
+          "precision": 0.9863,
+          "recall": 0.9863,
+          "f1": 0.9863,
+          "accuracy": 0.973
+        },
+        "dna_modality": {
+          "precision": 1.0,
+          "recall": 0.9524,
+          "f1": 0.9756,
+          "accuracy": 0.9524
+        },
+        "biopsy_modality": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "accuracy": 1.0
+        },
+        "rna_modality": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "accuracy": 1.0
+        },
+        "line_of_therapy": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "accuracy": 1.0
+        },
+        "drug_class": {
+          "precision": 0.9778,
+          "recall": 0.9565,
+          "f1": 0.967,
+          "accuracy": 0.9362
+        },
+        "tumor_stage": {
+          "precision": 1.0,
+          "recall": 0.9583,
+          "f1": 0.9787,
+          "accuracy": 0.9583
+        }
+      },
+      "exact_filter_match_rate": 0.93,
+      "exact_ast_match_rate": 0.93,
+      "exec_exact_patient_set_acc": 0.6556,
+      "exec_mean_jaccard": 0.7423,
+      "sql_errors": 0,
+      "oos_detection": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0
+      },
+      "by_query_category": {
+        "standard": {
+          "n": 15,
+          "exact_filter_acc": 1.0,
+          "exec_exact_acc": 0.8,
+          "mean_jaccard": 0.8
+        },
+        "modality_hard": {
+          "n": 18,
+          "exact_filter_acc": 1.0,
+          "exec_exact_acc": 1.0,
+          "mean_jaccard": 1.0
+        },
+        "gene_alias_trap": {
+          "n": 15,
+          "exact_filter_acc": 1.0,
+          "exec_exact_acc": 0.8,
+          "mean_jaccard": 0.8647
+        },
+        "treatment_stage": {
+          "n": 12,
+          "exact_filter_acc": 1.0,
+          "exec_exact_acc": 0.75,
+          "mean_jaccard": 0.9206
+        },
+        "boolean_logic": {
+          "n": 10,
+          "exact_filter_acc": 1.0,
+          "exec_exact_acc": 0.0,
+          "mean_jaccard": 0.1512
+        },
+        "out_of_scope": {
+          "n": 10,
+          "exact_filter_acc": 1.0,
+          "exec_exact_acc": 1.0,
+          "mean_jaccard": null
+        },
+        "adversarial": {
+          "n": 20,
+          "exact_filter_acc": 0.65,
+          "exec_exact_acc": 0.4,
+          "mean_jaccard": 0.5637
+        }
+      },
+      "avg_latency_ms": 8.377,
+      "error_count": 31,
+      "sample_errors": [
+        {
+          "id": "TE05",
+          "category": "standard",
+          "query": "Pancreatic cancer patients harboring TP53 and KRAS mutations.",
+          "gold_filters": {
+            "primary_diagnosis": [
+              "Pancreatic Cancer"
+            ],
+            "somatic_variant_genes": [
+              "KRAS",
+              "TP53"
+            ]
+          },
+          "pred_filters": {
+            "primary_diagnosis": [
+              "Pancreatic Cancer"
+            ],
+            "somatic_variant_genes": [
+              "KRAS",
+              "TP53"
+            ]
+          },
+          "gold_n": 97,
+          "pred_n": 0,
+          "jaccard": 0.0
+        },
+        {
+          "id": "TE06",
+          "category": "standard",
+          "query": "Glioblastoma patients with PTEN and EGFR mutations.",
+          "gold_filters": {
+            "primary_diagnosis": [
+              "Glioblastoma"
+            ],
+            "somatic_variant_genes": [
+              "EGFR",
+              "PTEN"
+            ]
+          },
+          "pred_filters": {
+            "primary_diagnosis": [
+              "Glioblastoma"
+            ],
+            "somatic_variant_genes": [
+              "EGFR",
+              "PTEN"
+            ]
+          },
+          "gold_n": 16,
+          "pred_n": 0,
+          "jaccard": 0.0
+        },
+        {
+          "id": "TE08",
+          "category": "standard",
+          "query": "Acute myeloid leukemia patients with DNMT3A and NPM1 mutations.",
+          "gold_filters": {
+            "primary_diagnosis": [
+              "Acute Myeloid Leukemia"
+            ],
+            "somatic_variant_genes": [
+              "DNMT3A",
+              "NPM1"
+            ]
+          },
+          "pred_filters": {
+            "primary_diagnosis": [
+              "Acute Myeloid Leukemia"
+            ],
+            "somatic_variant_genes": [
+              "DNMT3A",
+              "NPM1"
+            ]
+          },
+          "gold_n": 28,
+          "pred_n": 0,
+          "jaccard": 0.0
+        },
+        {
+          "id": "TE35",
+          "category": "gene_alias_trap",
+          "query": "Lung adenocarcinoma patients with p53 and K-Ras mutations.",
+          "gold_filters": {
+            "primary_diagnosis": [
+              "Lung Cancer"
+            ],
+            "somatic_variant_genes": [
+              "KRAS",
+              "TP53"
+            ]
+          },
+          "pred_filters": {
+            "primary_diagnosis": [
+              "Lung Cancer"
+            ],
+            "somatic_variant_genes": [
+              "KRAS",
+              "TP53"
+            ]
+          },
+          "gold_n": 41,
+          "pred_n": 0,
+          "jaccard": 0.0
+        },
+        {
+          "id": "TE42",
+          "category": "gene_alias_trap",
+          "query": "NSCLC patients who received an EGFR TKI as frontline therapy.",
+          "gold_filters": {
+            "primary_diagnosis": [
+              "Lung Cancer"
+            ],
+            "line_of_therapy": [
+              "1st Line"
+            ],
+            "drug_class": [
+              "Targeted Therapy"
+            ]
+          },
+          "pred_filters": {
+            "primary_diagnosis": [
+              "Lung Cancer"
+            ],
+            "line_of_therapy": [
+              "1st Line"
+            ],
+            "drug_class": [
+              "Targeted Therapy"
+            ]
+          },
+          "gold_n": 101,
+          "pred_n": 98,
+          "jaccard": 0.9703
+        },
+        {
+          "id": "TE48",
+          "category": "gene_alias_trap",
+          "query": "CRC patients with p53 mutation and APC mutation.",
+          "gold_filters": {
+            "primary_diagnosis": [
+              "Colorectal Cancer"
+            ],
+            "somatic_variant_genes": [
+              "APC",
+              "TP53"
+            ]
+          },
+          "pred_filters": {
+            "primary_diagnosis": [
+              "Colorectal Cancer"
+            ],
+            "somatic_variant_genes": [
+              "APC",
+              "TP53"
+            ]
+          },
+          "gold_n": 146,
+          "pred_n": 0,
+          "jaccard": 0.0
+        },
+        {
+          "id": "TE49",
+          "category": "treatment_stage",
+          "query": "Metastatic NSCLC patients treated with osimertinib in 1L.",
+          "gold_filters": {
+            "primary_diagnosis": [
+              "Lung Cancer"
+            ],
+            "line_of_therapy": [
+              "1st Line"
+            ],
+            "drug_class": [
+              "Targeted Therapy"
+            ],
+            "tumor_stage": [
+              "Stage IV"
+            ]
+          },
+          "pred_filters": {
+            "primary_diagnosis": [
+              "Lung Cancer"
+            ],
+            "line_of_therapy": [
+              "1st Line"
+            ],
+            "drug_class": [
+              "Targeted Therapy"
+            ],
+            "tumor_stage": [
+              "Stage IV"
+            ]
+          },
+          "gold_n": 44,
+          "pred_n": 41,
+          "jaccard": 0.9318
+        },
+        {
+          "id": "TE58",
+          "category": "treatment_stage",
+          "query": "Grade 3 breast cancer patients receiving 2nd line chemotherapy.",
+          "gold_filters": {
+            "primary_diagnosis": [
+              "Breast Cancer"
+            ],
+            "line_of_therapy": [
+              "2nd Line"
+            ],
+            "drug_class": [
+              "Chemotherapy"
+            ]
+          },
+          "pred_filters": {
+            "primary_diagnosis": [
+              "Breast Cancer"
+            ],
+            "line_of_therapy": [
+              "2nd Line"
+            ],
+            "drug_class": [
+              "Chemotherapy"
+            ]
+          },
+          "gold_n": 33,
+          "pred_n": 9,
+          "jaccard": 0.2727
+        },
+        {
+          "id": "TE60",
+          "category": "treatment_stage",
+          "query": "Stage IV lung cancer patients on checkpoint inhibitor in 2L after chemotherapy.",
+          "gold_filters": {
+            "primary_diagnosis": [
+              "Lung Cancer"
+            ],
+            "line_of_therapy": [
+              "2nd Line"
+            ],
+            "drug_class": [
+              "Immunotherapy"
+            ],
+            "tumor_stage": [
+              "Stage IV"
+            ]
+          },
+          "pred_filters": {
+            "primary_diagnosis": [
+              "Lung Cancer"
+            ],
+            "line_of_therapy": [
+              "2nd Line"
+            ],
+            "drug_class": [
+              "Immunotherapy"
+            ],
+            "tumor_stage": [
+              "Stage IV"
+            ]
+          },
+          "gold_n": 19,
+          "pred_n": 16,
+          "jaccard": 0.8421
+        },
+        {
+          "id": "TE61",
+          "category": "boolean_logic",
+          "query": "Colorectal cancer patients with APC mutation who are KRAS wild-type and NRAS wild-type.",
+          "gold_filters": {
+            "primary_diagnosis": [
+              "Colorectal Cancer"
+            ],
+            "somatic_variant_genes": [
+              "APC",
+              "NOT:KRAS",
+              "NOT:NRAS"
+            ]
+          },
+          "pred_filters": {
+            "primary_diagnosis": [
+              "Colorectal Cancer"
+            ],
+            "somatic_variant_genes": [
+              "APC",
+              "NOT:KRAS",
+              "NOT:NRAS"
+            ]
+          },
+          "gold_n": 106,
+          "pred_n": 225,
+          "jaccard": 0.4711
+        },
+        {
+          "id": "TE62",
+          "category": "boolean_logic",
+          "query": "Lung cancer patients with EGFR or ALK mutations who received first-line targeted therapy.",
+          "gold_filters": {
+            "primary_diagnosis": [
+              "Lung Cancer"
+            ],
+            "somatic_variant_genes": [
+              "ALK",
+              "EGFR"
+            ],
+            "line_of_therapy": [
+              "1st Line"
+            ],
+            "drug_class": [
+              "Targeted Therapy"
+            ]
+          },
+          "pred_filters": {
+            "primary_diagnosis": [
+              "Lung Cancer"
+            ],
+            "somatic_variant_genes": [
+              "ALK",
+              "EGFR"
+            ],
+            "line_of_therapy": [
+              "1st Line"
+            ],
+            "drug_class": [
+              "Targeted Therapy"
+            ]
+          },
+          "gold_n": 98,
+          "pred_n": 0,
+          "jaccard": 0.0
+        },
+        {
+          "id": "TE63",
+          "category": "boolean_logic",
+          "query": "Stage IV melanoma patients with BRAF mutation who have not received immunotherapy.",
+          "gold_filters": {
+            "primary_diagnosis": [
+              "Melanoma"
+            ],
+            "somatic_variant_genes": [
+              "BRAF"
+            ],
+            "drug_class": [
+              "NOT:Immunotherapy"
+            ],
+            "tumor_stage": [
+              "Stage IV"
+            ]
+          },
+          "pred_filters": {
+            "primary_diagnosis": [
+              "Melanoma"
+            ],
+            "somatic_variant_genes": [
+              "BRAF"
+            ],
+            "drug_class": [
+              "NOT:Immunotherapy"
+            ],
+            "tumor_stage": [
+              "Stage IV"
+            ]
+          },
+          "gold_n": 6,
+          "pred_n": 16,
+          "jaccard": 0.375
+        },
+        {
+          "id": "TE64",
+          "category": "boolean_logic",
+          "query": "Breast cancer patients with BRCA1 or BRCA2 somatic mutations who did not receive hormone therapy.",
+          "gold_filters": {
+            "primary_diagnosis": [
+              "Breast Cancer"
+            ],
+            "somatic_variant_genes": [
+              "BRCA1",
+              "BRCA2"
+            ],
+            "drug_class": [
+              "NOT:Hormone Therapy"
+            ]
+          },
+          "pred_filters": {
+            "primary_diagnosis": [
+              "Breast Cancer"
+            ],
+            "somatic_variant_genes": [
+              "BRCA1",
+              "BRCA2"
+            ],
+            "drug_class": [
+              "NOT:Hormone Therapy"
+            ]
+          },
+          "gold_n": 36,
+          "pred_n": 0,
+          "jaccard": 0.0
+        },
+        {
+          "id": "TE65",
+          "category": "boolean_logic",
+          "query": "Patients with lung cancer or melanoma who have bulk RNA-seq and solid tissue biopsy.",
+          "gold_filters": {
+            "primary_diagnosis": [
+              "Lung Cancer",
+              "Melanoma"
+            ],
+            "biopsy_modality": [
+              "Solid Tissue"
+            ],
+            "rna_modality": [
+              "Bulk RNA-seq"
+            ]
+          },
+          "pred_filters": {
+            "primary_diagnosis": [
+              "Lung Cancer",
+              "Melanoma"
+            ],
+            "biopsy_modality": [
+              "Solid Tissue"
+            ],
+            "rna_modality": [
+              "Bulk RNA-seq"
+            ]
+          },
+          "gold_n": 545,
+          "pred_n": 0,
+          "jaccard": 0.0
+        },
+        {
+          "id": "TE66",
+          "category": "boolean_logic",
+          "query": "Pancreatic cancer patients with KRAS mutation and without TP53 mutation.",
+          "gold_filters": {
+            "primary_diagnosis": [
+              "Pancreatic Cancer"
+            ],
+            "somatic_variant_genes": [
+              "KRAS",
+              "NOT:TP53"
+            ]
+          },
+          "pred_filters": {
+            "primary_diagnosis": [
+              "Pancreatic Cancer"
+            ],
+            "somatic_variant_genes": [
+              "KRAS",
+              "NOT:TP53"
+            ]
+          },
+          "gold_n": 32,
+          "pred_n": 129,
+          "jaccard": 0.2481
+        }
+      ]
+    },
+    {
+      "model": "GenCohort-Compiler (Full)",
+      "test_queries": 100,
+      "in_scope_queries": 90,
+      "overall": {
+        "precision": 0.9931,
+        "recall": 0.9728,
+        "f1": 0.9828,
+        "accuracy": 0.9662
+      },
+      "per_filter": {
+        "primary_diagnosis": {
+          "precision": 1.0,
+          "recall": 0.9647,
+          "f1": 0.982,
+          "accuracy": 0.9647
+        },
+        "somatic_variant_genes": {
+          "precision": 0.9863,
+          "recall": 0.9863,
+          "f1": 0.9863,
+          "accuracy": 0.973
+        },
+        "dna_modality": {
+          "precision": 1.0,
+          "recall": 0.9524,
+          "f1": 0.9756,
+          "accuracy": 0.9524
+        },
+        "biopsy_modality": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "accuracy": 1.0
+        },
+        "rna_modality": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "accuracy": 1.0
+        },
+        "line_of_therapy": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "accuracy": 1.0
+        },
+        "drug_class": {
+          "precision": 0.9778,
+          "recall": 0.9565,
+          "f1": 0.967,
+          "accuracy": 0.9362
+        },
+        "tumor_stage": {
+          "precision": 1.0,
+          "recall": 0.9583,
+          "f1": 0.9787,
+          "accuracy": 0.9583
+        }
+      },
+      "exact_filter_match_rate": 0.93,
+      "exact_ast_match_rate": 0.93,
+      "exec_exact_patient_set_acc": 0.9333,
+      "exec_mean_jaccard": 0.9479,
+      "sql_errors": 0,
+      "oos_detection": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0
+      },
+      "by_query_category": {
+        "standard": {
+          "n": 15,
+          "exact_filter_acc": 1.0,
+          "exec_exact_acc": 1.0,
+          "mean_jaccard": 1.0
+        },
+        "modality_hard": {
+          "n": 18,
+          "exact_filter_acc": 1.0,
+          "exec_exact_acc": 1.0,
+          "mean_jaccard": 1.0
+        },
+        "gene_alias_trap": {
+          "n": 15,
+          "exact_filter_acc": 1.0,
+          "exec_exact_acc": 1.0,
+          "mean_jaccard": 1.0
+        },
+        "treatment_stage": {
+          "n": 12,
+          "exact_filter_acc": 1.0,
+          "exec_exact_acc": 1.0,
+          "mean_jaccard": 1.0
+        },
+        "boolean_logic": {
+          "n": 10,
+          "exact_filter_acc": 1.0,
+          "exec_exact_acc": 1.0,
+          "mean_jaccard": 1.0
+        },
+        "out_of_scope": {
+          "n": 10,
+          "exact_filter_acc": 1.0,
+          "exec_exact_acc": 1.0,
+          "mean_jaccard": null
+        },
+        "adversarial": {
+          "n": 20,
+          "exact_filter_acc": 0.65,
+          "exec_exact_acc": 0.7,
+          "mean_jaccard": 0.7658
+        }
+      },
+      "avg_latency_ms": 10.485,
+      "error_count": 7,
+      "sample_errors": [
+        {
+          "id": "TE81",
+          "category": "adversarial",
+          "query": "lung ca pts w/ EGFR mut on 1L osimertinib",
+          "gold_filters": {
+            "primary_diagnosis": [
+              "Lung Cancer"
+            ],
+            "somatic_variant_genes": [
+              "EGFR"
+            ],
+            "line_of_therapy": [
+              "1st Line"
+            ],
+            "drug_class": [
+              "Targeted Therapy"
+            ]
+          },
+          "pred_filters": {
+            "somatic_variant_genes": [
+              "EGFR"
+            ],
+            "line_of_therapy": [
+              "1st Line"
+            ],
+            "drug_class": [
+              "Targeted Therapy"
+            ]
+          },
+          "gold_n": 68,
+          "pred_n": 96,
+          "jaccard": 0.7083
+        },
+        {
+          "id": "TE82",
+          "category": "adversarial",
+          "query": "metastatic colon ca, KRAS wt, treated w/ FOLFOX",
+          "gold_filters": {
+            "primary_diagnosis": [
+              "Colorectal Cancer"
+            ],
+            "somatic_variant_genes": [
+              "NOT:KRAS"
+            ],
+            "drug_class": [
+              "Chemotherapy"
+            ],
+            "tumor_stage": [
+              "Stage IV"
+            ]
+          },
+          "pred_filters": {
+            "somatic_variant_genes": [
+              "KRAS"
+            ],
+            "drug_class": [
+              "Chemotherapy"
+            ],
+            "tumor_stage": [
+              "Stage IV"
+            ]
+          },
+          "gold_n": 70,
+          "pred_n": 74,
+          "jaccard": 0.0
+        },
+        {
+          "id": "TE86",
+          "category": "adversarial",
+          "query": "Melanoma cases where BRAF is altered and bulk RNA-seq is available, excluding those who got immunotherapy.",
+          "gold_filters": {
+            "primary_diagnosis": [
+              "Melanoma"
+            ],
+            "somatic_variant_genes": [
+              "BRAF"
+            ],
+            "rna_modality": [
+              "Bulk RNA-seq"
+            ],
+            "drug_class": [
+              "NOT:Immunotherapy"
+            ]
+          },
+          "pred_filters": {
+            "primary_diagnosis": [
+              "Melanoma"
+            ],
+            "somatic_variant_genes": [
+              "BRAF"
+            ],
+            "rna_modality": [
+              "Bulk RNA-seq"
+            ],
+            "drug_class": [
+              "Immunotherapy"
+            ]
+          },
+          "gold_n": 67,
+          "pred_n": 69,
+          "jaccard": 0.0
+        },
+        {
+          "id": "TE90",
+          "category": "adversarial",
+          "query": "Pancreatic cancer patients who have not received chemotherapy yet, sequenced by exome.",
+          "gold_filters": {
+            "primary_diagnosis": [
+              "Pancreatic Cancer"
+            ],
+            "dna_modality": [
+              "WES"
+            ],
+            "drug_class": [
+              "NOT:Chemotherapy"
+            ]
+          },
+          "pred_filters": {
+            "primary_diagnosis": [
+              "Pancreatic Cancer"
+            ],
+            "drug_class": [
+              "NOT:Chemotherapy"
+            ]
+          },
+          "gold_n": 0,
+          "pred_n": 0,
+          "jaccard": 1.0
+        },
+        {
+          "id": "TE92",
+          "category": "adversarial",
+          "query": "Stage 3B NSCLC, STK11 mutant, no prior IO",
+          "gold_filters": {
+            "primary_diagnosis": [
+              "Lung Cancer"
+            ],
+            "somatic_variant_genes": [
+              "STK11"
+            ],
+            "drug_class": [
+              "NOT:Immunotherapy"
+            ],
+            "tumor_stage": [
+              "Stage III"
+            ]
+          },
+          "pred_filters": {
+            "primary_diagnosis": [
+              "Lung Cancer"
+            ],
+            "somatic_variant_genes": [
+              "STK11"
+            ],
+            "tumor_stage": [
+              "Stage III"
+            ]
+          },
+          "gold_n": 1,
+          "pred_n": 7,
+          "jaccard": 0.1429
+        },
+        {
+          "id": "TE93",
+          "category": "adversarial",
+          "query": "Metastatic breast ca, HER2 mutated, solid tissue biopsy, WES",
+          "gold_filters": {
+            "primary_diagnosis": [
+              "Breast Cancer"
+            ],
+            "somatic_variant_genes": [
+              "ERBB2"
+            ],
+            "dna_modality": [
+              "WES"
+            ],
+            "biopsy_modality": [
+              "Solid Tissue"
+            ],
+            "tumor_stage": [
+              "Stage IV"
+            ]
+          },
+          "pred_filters": {
+            "somatic_variant_genes": [
+              "ERBB2"
+            ],
+            "dna_modality": [
+              "WES"
+            ],
+            "biopsy_modality": [
+              "Solid Tissue"
+            ],
+            "tumor_stage": [
+              "Stage IV"
+            ]
+          },
+          "gold_n": 0,
+          "pred_n": 2,
+          "jaccard": 0.0
+        },
+        {
+          "id": "TE99",
+          "category": "adversarial",
+          "query": "Stage II or III melanoma with NF1 mutation and bulk RNA-seq.",
+          "gold_filters": {
+            "primary_diagnosis": [
+              "Melanoma"
+            ],
+            "somatic_variant_genes": [
+              "NF1"
+            ],
+            "rna_modality": [
+              "Bulk RNA-seq"
+            ],
+            "tumor_stage": [
+              "Stage II",
+              "Stage III"
+            ]
+          },
+          "pred_filters": {
+            "primary_diagnosis": [
+              "Melanoma"
+            ],
+            "somatic_variant_genes": [
+              "NF1"
+            ],
+            "rna_modality": [
+              "Bulk RNA-seq"
+            ],
+            "tumor_stage": [
+              "Stage II"
+            ]
+          },
+          "gold_n": 28,
+          "pred_n": 13,
+          "jaccard": 0.4643
+        }
+      ]
+    }
+  ]
+}
