@@ -14,14 +14,28 @@ ROOT = Path(__file__).resolve().parents[1]
 RESULTS = ROOT / "results.json"
 FIG_DIR = ROOT / "figures"
 
+INK = "#1B2430"
+MUTED = "#4A5568"
+BLUE = "#3B6FB6"
+GREEN = "#3E9B6A"
+RED = "#C9483F"
+GRAY = "#B8BEC6"
+
 plt.rcParams.update({
     "font.family": "DejaVu Sans",
-    "font.size": 11,
+    "font.size": 17,
+    "text.color": INK,
+    "axes.labelcolor": INK,
+    "xtick.color": INK,
+    "ytick.color": INK,
+    "axes.edgecolor": "#6B7280",
+    "axes.linewidth": 1.2,
     "axes.spines.top": False,
     "axes.spines.right": False,
     "axes.grid": True,
-    "grid.alpha": 0.25,
-    "grid.linewidth": 0.6,
+    "axes.axisbelow": True,
+    "grid.color": "#D9DEE5",
+    "grid.linewidth": 1.0,
 })
 
 SHORT = {
@@ -32,31 +46,47 @@ SHORT = {
 }
 
 
+def style_axes(ax):
+    ax.grid(axis="y")
+    ax.grid(axis="x", visible=False)
+    ax.tick_params(axis="both", length=0, pad=8)
+
+
 def ablation_figure(runs):
     labels = [SHORT[r["model"]] for r in runs]
     series = [
-        ("Overall filter F1", [r["overall"]["f1"] for r in runs], "#4C72B0"),
-        ("Exact filter match", [r["exact_filter_match_rate"] for r in runs], "#55A868"),
-        ("Exact patient-set execution", [r["exec_exact_patient_set_acc"] for r in runs], "#C44E52"),
+        ("Overall filter F1", [r["overall"]["f1"] for r in runs], BLUE),
+        ("Exact filter match", [r["exact_filter_match_rate"] for r in runs], GREEN),
+        ("Exact patient-set execution", [r["exec_exact_patient_set_acc"] for r in runs], RED),
     ]
     x = np.arange(len(labels))
     w = 0.26
-    fig, ax = plt.subplots(figsize=(9.5, 5.4), dpi=200)
+    fig, ax = plt.subplots(figsize=(13, 7.8), dpi=300)
     for i, (name, vals, color) in enumerate(series):
-        bars = ax.bar(x + (i - 1) * w, vals, w, label=name, color=color, edgecolor="white", linewidth=0.6)
+        bars = ax.bar(x + (i - 1) * w, vals, w * 0.92, label=name, color=color,
+                      edgecolor="white", linewidth=1.0, zorder=3)
         for b, v in zip(bars, vals):
-            ax.text(b.get_x() + b.get_width() / 2, v + 0.012, f"{v:.3f}" if v < 1 else "1.000",
-                    ha="center", va="bottom", fontsize=8.5)
+            ax.text(b.get_x() + b.get_width() / 2, v + 0.015, f"{v:.3f}",
+                    ha="center", va="bottom", fontsize=16, fontweight="bold", color=INK, zorder=4)
     ax.set_xticks(x)
-    ax.set_xticklabels(labels)
+    ax.set_xticklabels(labels, fontsize=18)
     ax.set_ylim(0, 1.12)
-    ax.set_ylabel("Score (held-out test queries)")
-    ax.set_title("Ablation ladder on 100 held-out cohort queries", fontsize=13, pad=12)
-    ax.legend(loc="upper left", frameon=False, ncol=3, bbox_to_anchor=(0.0, 1.0))
-    fig.tight_layout(rect=(0, 0.05, 1, 1))
-    fig.text(0.5, 0.015, "Patient-grain EXISTS / NOT EXISTS SQL compilation raises exact patient-set execution from 65.6% to 93.3% (+27.8 pp) with identical filter predictions.",
-             ha="center", va="bottom", fontsize=9, color="#333333")
-    fig.savefig(FIG_DIR / "ablation_execution.png")
+    ax.set_yticks(np.arange(0, 1.01, 0.2))
+    ax.tick_params(axis="y", labelsize=17)
+    ax.set_ylabel("Score on 100 held-out test queries", fontsize=19, labelpad=12)
+    style_axes(ax)
+
+    fig.suptitle("Ablation ladder: each component improves cohort accuracy",
+                 fontsize=25, fontweight="bold", x=0.5, y=0.975)
+    handles, names = ax.get_legend_handles_labels()
+    fig.legend(handles, names, loc="upper center", bbox_to_anchor=(0.5, 0.925), ncol=3,
+               frameon=False, fontsize=18, handlelength=1.4, columnspacing=2.0)
+    fig.text(0.5, 0.025,
+             "Patient-grain EXISTS / NOT EXISTS SQL raises exact patient-set execution\n"
+             "from 65.6% to 93.3% (+27.8 pp) with identical filter predictions.",
+             ha="center", va="bottom", fontsize=17, color=MUTED, linespacing=1.35)
+    fig.tight_layout(rect=(0, 0.10, 1, 0.875))
+    fig.savefig(FIG_DIR / "ablation_execution.png", facecolor="white")
     plt.close(fig)
 
 
@@ -66,7 +96,7 @@ def per_filter_figure(results):
     cats = list(base["per_filter"].keys())
     pretty = {
         "primary_diagnosis": "Primary\nDiagnosis",
-        "somatic_variant_genes": "Somatic\nVariant Genes",
+        "somatic_variant_genes": "Somatic\nVariant\nGenes",
         "dna_modality": "DNA\nModality",
         "biopsy_modality": "Biopsy\nModality",
         "rna_modality": "RNA\nModality",
@@ -79,25 +109,44 @@ def per_filter_figure(results):
     t = [published[c]["f1"] for c in cats]
     x = np.arange(len(cats))
     w = 0.27
-    fig, ax = plt.subplots(figsize=(11, 5.4), dpi=200)
-    for i, (name, vals, color) in enumerate([
-        ("Tempus published F1 (their beta data)", t, "#B0B0B0"),
-        ("Tempus-style baseline (this benchmark)", b, "#4C72B0"),
-        ("GenCohort-Compiler (this benchmark)", o, "#C44E52"),
-    ]):
-        bars = ax.bar(x + (i - 1) * w, vals, w, label=name, color=color, edgecolor="white", linewidth=0.6)
-        for bar, v in zip(bars, vals):
-            ax.text(bar.get_x() + bar.get_width() / 2, v + 0.01, f"{v:.3f}", ha="center", va="bottom", fontsize=7.8)
+    fig, ax = plt.subplots(figsize=(13, 8.0), dpi=300)
+
     dna = cats.index("dna_modality")
-    ax.axvspan(dna - 0.5, dna + 0.5, color="#F2C14E", alpha=0.18, zorder=0)
+    ax.axvspan(dna - 0.5, dna + 0.5, color="#FBE7B2", alpha=0.55, zorder=0)
+    ax.text(dna, 1.235, "Weakest in\nTempus beta", ha="center", va="bottom",
+            fontsize=14.5, fontweight="bold", color="#8A5A00", zorder=4, linespacing=1.2)
+
+    for i, (name, vals, color) in enumerate([
+        ("Tempus published F1 (their beta data)", t, GRAY),
+        ("Tempus-style baseline (this benchmark)", b, BLUE),
+        ("GenCohort-Compiler (this benchmark)", o, RED),
+    ]):
+        bars = ax.bar(x + (i - 1) * w, vals, w * 0.9, label=name, color=color,
+                      edgecolor="white", linewidth=1.0, zorder=3)
+        for bar, v in zip(bars, vals):
+            ax.text(bar.get_x() + bar.get_width() / 2, v + 0.012, f"{v:.3f}",
+                    ha="center", va="bottom", fontsize=13.5, fontweight="bold",
+                    color=INK, rotation=90, zorder=4)
     ax.set_xticks(x)
-    ax.set_xticklabels([pretty[c] for c in cats])
-    ax.set_ylim(0, 1.18)
-    ax.set_ylabel("F1")
-    ax.set_title("Per-filter F1 by category (DNA Modality highlighted)", fontsize=13, pad=12)
-    ax.legend(loc="upper left", frameon=False, ncol=3, fontsize=9)
-    fig.tight_layout()
-    fig.savefig(FIG_DIR / "per_filter_f1.png")
+    ax.set_xticklabels([pretty[c] for c in cats], fontsize=17)
+    ax.get_xticklabels()[dna].set_fontweight("bold")
+    ax.set_ylim(0, 1.40)
+    ax.set_yticks(np.arange(0, 1.01, 0.2))
+    ax.tick_params(axis="y", labelsize=17)
+    ax.set_ylabel("F1 score", fontsize=19, labelpad=12)
+    style_axes(ax)
+
+    fig.suptitle("Per-filter F1 across the eight cohort filter categories",
+                 fontsize=25, fontweight="bold", x=0.5, y=0.975)
+    handles, names = ax.get_legend_handles_labels()
+    fig.legend(handles, names, loc="upper center", bbox_to_anchor=(0.5, 0.93), ncol=2,
+               frameon=False, fontsize=17, handlelength=1.4, columnspacing=2.2)
+    fig.text(0.5, 0.02,
+             "Tempus published values come from their internal beta and are shown for context only;\n"
+             "they are not directly comparable to results measured on this benchmark.",
+             ha="center", va="bottom", fontsize=16, color=MUTED, linespacing=1.35)
+    fig.tight_layout(rect=(0, 0.085, 1, 0.85))
+    fig.savefig(FIG_DIR / "per_filter_f1.png", facecolor="white")
     plt.close(fig)
 
 

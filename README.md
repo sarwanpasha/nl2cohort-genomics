@@ -43,25 +43,7 @@ Reading the table structurally:
 
 ## Approach
 
-```mermaid
-flowchart LR
-    Q[Natural-language cohort query] --> S{Scope gate}
-    S -- out of scope --> X[Abstain: no filters]
-    S -- in scope --> O[Ontology grounding<br/>OncoTree, HGNC aliases,<br/>RxNorm drugs and classes,<br/>assay and specimen taxonomy]
-    O --> A[Joint cross-filter<br/>span arbitration]
-    A --> B[Scoped boolean AST<br/>AND / OR / NOT]
-    B --> C[Patient-grain SQL<br/>EXISTS / NOT EXISTS]
-    C --> V{DuckDB dry-run<br/>and catalog check}
-    V --> R[Cohort patient set]
-
-    subgraph Baseline[Tempus-style baseline]
-        direction TB
-        P1[Filter 1 extractor] --> G[Logic grouper]
-        P2[Filter 2 extractor] --> G
-        Pn[Filter N extractor] --> G
-        G --> N[Naive JOIN ... != SQL]
-    end
-```
+![Architecture comparison: Tempus-style parallel baseline vs. GenCohort-Compiler](figures/architecture_flowchart.png)
 
 **1. Scope gate.** Queries about concepts outside the schema (survival, ECOG, radiomics, lab values,
 pathology slides, trial enrollment, germline-only requests) are rejected instead of being mapped to partial,
@@ -198,7 +180,8 @@ src/benchmark_data.py       120-query benchmark with gold filters, ASTs, and SQL
 src/baseline_tempus.py      Tempus-style parallel per-filter baseline
 src/gencohort_compiler.py   GenCohort-Compiler
 src/evaluate.py             Held-out evaluation and ablation ladder
-src/make_figures.py         Figure generation
+src/make_figures.py         Result figure generation
+src/make_architecture_figure.py  Architecture comparison figure
 src/demo.py                 CLI demo
 tests/test_compiler.py      Test suite
 results.json                Evaluation output
